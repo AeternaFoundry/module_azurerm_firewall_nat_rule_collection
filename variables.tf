@@ -48,6 +48,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.firewall_nat_rule_collections : (
+        can(regex("^[0-9a-zA-Z]([0-9a-zA-Z._-]{0,}[0-9a-zA-Z_])?$", v.name))
+      )
+    ])
+    error_message = "[from validate.FirewallName: must match ^[0-9a-zA-Z]([0-9a-zA-Z._-]{0,}[0-9a-zA-Z_])?$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.firewall_nat_rule_collections : (
+        can(regex("^[0-9a-zA-Z]([0-9a-zA-Z._-]{0,}[0-9a-zA-Z_])?$", v.azure_firewall_name))
+      )
+    ])
+    error_message = "[from validate.FirewallName: must match ^[0-9a-zA-Z]([0-9a-zA-Z._-]{0,}[0-9a-zA-Z_])?$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.firewall_nat_rule_collections : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -72,10 +88,26 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.firewall_nat_rule_collections : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.firewall_nat_rule_collections : (
         v.priority >= 100 && v.priority <= 65000
       )
     ])
     error_message = "must be between 100 and 65000"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.firewall_nat_rule_collections : (
+        contains(["Dnat", "Snat"], v.action)
+      )
+    ])
+    error_message = "must be one of: Dnat, Snat"
   }
   validation {
     condition = alltrue([
@@ -85,6 +117,13 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.firewall_nat_rule_collections : (
+        alltrue([for item in v.rule : (alltrue([for x in item.protocols : contains(["Any", "ICMP", "TCP", "UDP"], x)]))])
+      )
+    ])
+    error_message = "must be one of: Any, ICMP, TCP, UDP"
+  }
 }
 
