@@ -21,5 +21,15 @@ resource "azurerm_firewall_nat_rule_collection" "firewall_nat_rule_collections" 
       translated_port       = rule.value.translated_port
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

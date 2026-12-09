@@ -17,6 +17,12 @@ Required:
         - source_ip_groups (optional)
         - translated_address (required)
         - translated_port (required)
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -35,6 +41,12 @@ EOT
       source_ip_groups      = optional(list(string))
       translated_address    = string
       translated_port       = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
