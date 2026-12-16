@@ -119,7 +119,7 @@ EOT
         contains(["Dnat", "Snat"], v.action)
       )
     ])
-    error_message = "must be one of: Dnat, Snat"
+    error_message = "must be one of: \"Dnat\", \"Snat\""
   }
   validation {
     condition = alltrue([
@@ -135,7 +135,7 @@ EOT
         alltrue([for item in v.rule : (alltrue([for x in item.protocols : contains(["Any", "ICMP", "TCP", "UDP"], x)]))])
       )
     ])
-    error_message = "must be one of: Any, ICMP, TCP, UDP"
+    error_message = "must be one of: \"Any\", \"ICMP\", \"TCP\", \"UDP\""
   }
 }
 
