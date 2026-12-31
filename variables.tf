@@ -63,7 +63,7 @@ EOT
         can(regex("^[0-9a-zA-Z]([0-9a-zA-Z._-]{0,}[0-9a-zA-Z_])?$", v.name))
       )
     ])
-    error_message = "[from validate.FirewallName: must match ^[0-9a-zA-Z]([0-9a-zA-Z._-]{0,}[0-9a-zA-Z_])?$]"
+    error_message = "must begin with a letter or number, end with a letter, number or underscore, and may contain only letters, numbers, underscores, periods, or hyphens"
   }
   validation {
     condition = alltrue([
@@ -71,7 +71,7 @@ EOT
         can(regex("^[0-9a-zA-Z]([0-9a-zA-Z._-]{0,}[0-9a-zA-Z_])?$", v.azure_firewall_name))
       )
     ])
-    error_message = "[from validate.FirewallName: must match ^[0-9a-zA-Z]([0-9a-zA-Z._-]{0,}[0-9a-zA-Z_])?$]"
+    error_message = "must begin with a letter or number, end with a letter, number or underscore, and may contain only letters, numbers, underscores, periods, or hyphens"
   }
   validation {
     condition = alltrue([
